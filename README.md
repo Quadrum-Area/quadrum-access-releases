@@ -5,11 +5,20 @@ aplicațiile interne Quadrum. Codul sursă e privat. Aici sunt doar versiunile p
 
 ## Instalare
 
-1. Descarcă `Quadrum-Access-X.Y.Z.zip` din [ultimul release](../../releases/latest) și deschide arhiva.
-2. Mută **Quadrum Access** în folderul **Applications**.
-3. Deschide aplicația. La prima deschidere macOS o blochează, pentru că nu e notarizată: mergi în
-   **System Settings → Privacy & Security** și apasă **Open Anyway**, apoi **Open**.
-4. Aplicația apare în bara de meniu. Dacă VPN-ul UniFi Endpoint lipsește, aplicația îți arată pașii de instalare.
+Deschide Terminal și rulează:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Quadrum-Area/quadrum-access-releases/main/install.sh | bash
+```
+
+Scriptul (`install.sh`) descarcă ultima versiune, verifică arhiva față de `latest.json` și semnătura de cod, pune
+**Quadrum Access** în **Applications** și îl deschide. Instalat așa, macOS nu mai cere „Open Anyway”.
+
+Din browser: descarcă `Quadrum-Access-X.Y.Z.zip` din [ultimul release](../../releases/latest) și mută aplicația în
+**Applications**. Aplicația nu e încă notarizată, deci la prima deschidere trebuie să mergi în
+**System Settings → Privacy & Security** și să apeși **Open Anyway**, apoi **Open**.
+
+Aplicația apare în bara de meniu. Dacă VPN-ul UniFi Endpoint lipsește, aplicația îți arată pașii de instalare.
 
 Necesită macOS 15 sau mai nou (Apple Silicon sau Intel).
 
