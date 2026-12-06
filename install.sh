@@ -21,7 +21,7 @@ trap 'rm -rf "$work"' EXIT
 (( $(sw_vers -productVersion | cut -d. -f1) >= 15 )) || fail "$APP cere macOS 15 sau mai nou."
 
 echo "Descarc $APP din $REPO…"
-fetch "$base/latest.json" -o "$work/latest.json"
+fetch "$base/latest.json" -o "$work/latest.json" 2>/dev/null || fail "Nu am putut citi ultimul release din $REPO (încă nu există unul publicat sau nu e conexiune)."
 version="$(plutil -extract version raw -o - "$work/latest.json")"
 url="$(plutil -extract url raw -o - "$work/latest.json")"
 sha256="$(plutil -extract sha256 raw -o - "$work/latest.json")"
